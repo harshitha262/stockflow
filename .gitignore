@@ -2,3 +2,13 @@ __pycache__/
 .pytest_cache/
 .env
 *.zip
+
+# Local development artifacts
+HotSKU_Debug.txt
+StockFlow_Phase4_Source.txt
+StockFlow_Source.txt
+harness/chaos_load.py.bak
+install_phase5.py
+prepare_chaos.py
+stockflow_phase1/
+*.zip
