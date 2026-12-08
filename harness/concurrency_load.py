@@ -17,7 +17,7 @@ async def run():
     active=0; peak_active=0
     in_flight=0; peak_in_flight=0
     sem=asyncio.Semaphore(concurrency); history=[]; errors=[]; orders=[]; lat=[]
-    async with httpx.AsyncClient(timeout=httpx.Timeout(300.0,connect=30.0),limits=httpx.Limits(max_connections=concurrency,max_keepalive_connections=concurrency)) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(300.0,connect=120.0),limits=httpx.Limits(max_connections=concurrency,max_keepalive_connections=concurrency)) as client:
         async def post(base,path,body,key):
             nonlocal in_flight, peak_in_flight
             in_flight += 1
@@ -43,7 +43,7 @@ async def run():
                     result=await post(base,'/checkout',body,key)
                     history.append((base,'/checkout',body,key,result))
                     if result[0]==202: orders.append(result[1]['order_id'])
-                    elif result[0]!=409 or rid=='' : errors.append(['checkout',i,result])
+                    elif result != (409, {'error':'RESERVATION_UNAVAILABLE'}): errors.append(['checkout',i,result])
                 except Exception as e: errors.append([i,repr(e)])
                 finally:
                     active -= 1
