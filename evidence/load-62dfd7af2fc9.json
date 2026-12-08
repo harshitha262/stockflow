@@ -1,0 +1,17 @@
+{
+  "run": "62dfd7af2fc9",
+  "attempts": 5000,
+  "checkout_responses": 5000,
+  "accepted": 1143,
+  "replays": 500,
+  "seconds": 68.34334538800067,
+  "attempts_per_second": 73.16001245788988,
+  "latency_ms": {
+    "0.5": 1112.04,
+    "0.95": 3117.71,
+    "0.99": 4673.14
+  },
+  "reserved_remaining": 0,
+  "errors": [],
+  "passed": true
+}
