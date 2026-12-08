@@ -1,0 +1,14 @@
+﻿Reservation expiry acceptance test
+Reservation ID: cb187c55-ec12-4fc5-a053-3f89d7e28497
+Created: 2026-12-09 01:43:37 IST
+Verified: 2026-12-09 01:48:53 IST
+                  id                  | status  |          expires_at           
+--------------------------------------+---------+-------------------------------
+ cb187c55-ec12-4fc5-a053-3f89d7e28497 | EXPIRED | 2026-12-08 20:18:37.755016+00
+(1 row)
+
+ node | sku | initial | available | reserved | sold | safety 
+------+-----+---------+-----------+----------+------+--------
+ W1   | B   |       1 |         1 |        0 |    0 |      0
+(1 row)
+
