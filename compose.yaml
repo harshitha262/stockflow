@@ -1,4 +1,4 @@
-﻿services:
+services:
   db:
     image: postgres:16
     environment:
@@ -13,10 +13,16 @@
       interval: 2s
       timeout: 3s
       retries: 30
+  payment:
+    build: .
+    command: [uvicorn, app.payment:app, --host, 0.0.0.0, --port, "8000"]
+    volumes:
+      - payment_data:/payments
   api1: &api
     build: .
     environment:
       DATABASE_URL: postgresql://stockflow:localdev@db/stockflow
+      PAYMENT_URL: http://payment:8000
       TEST_URL: http://api1:8000
       TEST_URL_2: http://api2:8000
     depends_on:
@@ -28,4 +34,5 @@
     ports: ["8082:8000"]
 volumes:
   stockflow_data:
+  payment_data:
 

@@ -35,11 +35,16 @@ async def expiry_loop():
 @asynccontextmanager
 async def lifespan(app):
     pool.open(wait=True)
+    from app.checkout import migrate, recovery_loop
+    await asyncio.to_thread(migrate, pool)
+    recovery = asyncio.create_task(recovery_loop(pool))
     task=asyncio.create_task(expiry_loop())
     try:
         yield
     finally:
         task.cancel()
+        recovery.cancel()
+        await asyncio.gather(recovery, return_exceptions=True)
         try:
             await task
         except asyncio.CancelledError:
@@ -88,3 +93,6 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
             status,body=201,{'reservation_id':str(rid),'status':'RESERVED','expires_at':expiry.isoformat()}
         c.execute('UPDATE idempotency SET status=%s,response=%s WHERE key=%s',(status,Jsonb(body),key))
         return JSONResponse(body,status_code=status)
+
+from app.checkout import install
+install(app, pool)
