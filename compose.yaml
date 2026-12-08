@@ -1,4 +1,4 @@
-services:
+﻿services:
   db:
     image: postgres:16
     environment:
@@ -37,6 +37,25 @@ services:
   api2:
     <<: *api
     ports: ["8082:8000"]
+  harness:
+    build: .
+    profiles: ["tools"]
+    environment:
+      DATABASE_URL: postgresql://stockflow:localdev@db/stockflow
+      TEST_URL: http://api1:8000
+      TEST_URL_2: http://api2:8000
+      PAYMENT_URL: http://payment:8000
+      ENABLE_TEST_FAULTS: "1"
+    depends_on:
+      - api1
+      - api2
+      - payment
+    entrypoint: ["python", "-m", "harness.run_all"]
+    command: []
+    volumes:
+      - ./evidence:/code/evidence
+
 volumes:
   stockflow_data:
   payment_data:
+
