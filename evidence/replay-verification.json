@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "eligible_checkout_keys": 5238,
+  "sampled_keys": 500,
+  "identical_responses": 500,
+  "orders_before": 5284,
+  "orders_after": 5284,
+  "new_orders": 0,
+  "missing_orders": 0,
+  "seconds": 6.356,
+  "errors": [],
+  "passed": true
+}
