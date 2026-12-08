@@ -74,7 +74,15 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
             return JSONResponse(body,status_code=status)
         plan=[]
         for sku,qty in sorted(demand.items()):
-            rows=c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s ORDER BY node FOR UPDATE',(sku,)).fetchall()
+            # Existing node rows act as independent stock partitions.
+            # Only use the fast path for a single SKU, so lock order stays safe.
+            rows = []
+            if len(demand) == 1 and os.getenv('HOT_SKU_FAST', '1') == '1':
+                rows = c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s AND available-safety >= %s ORDER BY node LIMIT 1 FOR UPDATE SKIP LOCKED', (sku,qty)).fetchall()
+            # A skipped lock is not evidence of stock exhaustion. Fall back
+            # to the original blocking scan when no single partition suffices.
+            if not rows:
+                rows=c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s ORDER BY node FOR UPDATE',(sku,)).fetchall()
             for node,free in rows:
                 take=min(qty,free)
                 if take:

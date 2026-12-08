@@ -23,6 +23,7 @@ services:
   api1: &api
     build: .
     environment:
+      HOT_SKU_FAST: "${HOT_SKU_FAST:-1}"
       DATABASE_URL: postgresql://stockflow:localdev@db/stockflow
       ENABLE_TEST_FAULTS: "${ENABLE_TEST_FAULTS:-0}"
       PAYMENT_URL: http://payment:8000
@@ -38,4 +39,3 @@ services:
 volumes:
   stockflow_data:
   payment_data:
-
