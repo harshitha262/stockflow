@@ -1,4 +1,4 @@
-import os, hashlib, json, uuid, asyncio
+﻿import os, hashlib, json, uuid, asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import JSONResponse
@@ -78,7 +78,7 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
             # Only use the fast path for a single SKU, so lock order stays safe.
             rows = []
             if len(demand) == 1 and os.getenv('HOT_SKU_FAST', '1') == '1':
-                rows = c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s AND available-safety >= %s ORDER BY node LIMIT 1 FOR UPDATE SKIP LOCKED', (sku,qty)).fetchall()
+                rows = c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s AND available-safety >= %s ORDER BY md5(node || %s), node LIMIT 1 FOR UPDATE SKIP LOCKED', (sku,qty,key)).fetchall()
             # A skipped lock is not evidence of stock exhaustion. Fall back
             # to the original blocking scan when no single partition suffices.
             if not rows:
@@ -104,3 +104,4 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
 
 from app.checkout import install
 install(app, pool)
+
