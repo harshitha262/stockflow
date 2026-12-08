@@ -8,6 +8,7 @@ services:
     volumes:
       - stockflow_data:/var/lib/postgresql/data
       - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./harness/journal.sql:/docker-entrypoint-initdb.d/02-journal.sql:ro
     healthcheck:
       test: [CMD-SHELL, pg_isready -U stockflow -d stockflow]
       interval: 2s
@@ -23,7 +24,7 @@ services:
   api1: &api
     build: .
     environment:
-      HOT_SKU_FAST: "${HOT_SKU_FAST:-1}"
+      HOT_SKU_FAST: "${HOT_SKU_FAST:-0}"
       DATABASE_URL: postgresql://stockflow:localdev@db/stockflow
       ENABLE_TEST_FAULTS: "${ENABLE_TEST_FAULTS:-0}"
       PAYMENT_URL: http://payment:8000

@@ -1,4 +1,4 @@
-﻿import os, hashlib, json, uuid, asyncio
+import os, hashlib, json, uuid, asyncio
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import JSONResponse
@@ -105,3 +105,6 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
 from app.checkout import install
 install(app, pool)
 
+
+from app.dashboard import install_dashboard
+install_dashboard(app, pool)
