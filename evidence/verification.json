@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-08T20:11:43.286575+00:00",
+  "timestamp": "2026-12-08T20:50:32.432774+00:00",
   "seed": 42,
-  "inventory_rows": 5811,
-  "orders": 5277,
+  "inventory_rows": 6955,
+  "orders": 5284,
   "audit_errors": [],
   "allocation_cases": 500,
   "allocation_errors": [],
