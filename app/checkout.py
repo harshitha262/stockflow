@@ -12,15 +12,19 @@ DDL = """
 ALTER TABLE reservations DROP CONSTRAINT IF EXISTS reservations_status_check;
 ALTER TABLE reservations ADD CONSTRAINT reservations_status_check CHECK(status IN ('RESERVED','EXPIRED','CHECKOUT','SOLD','RELEASED'));
 CREATE TABLE IF NOT EXISTS orders(id uuid PRIMARY KEY, reservation_id uuid UNIQUE NOT NULL REFERENCES reservations(id), state text NOT NULL, explanation jsonb, updated_at timestamptz NOT NULL DEFAULT now());
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS test_mode text NOT NULL DEFAULT 'random';
 """
 class Checkout(BaseModel):
     reservation_id: uuid.UUID
+    test_mode: str = "random"
 
 def install(app, pool):
     @app.post('/checkout')
     def checkout(body: Checkout, key: str = Header(alias='Idempotency-Key', min_length=1,max_length=200)):
         rid = body.reservation_id
-        fingerprint = hashlib.sha256(('checkout:'+str(rid)).encode()).hexdigest()
+        if body.test_mode != 'random' and (os.getenv('ENABLE_TEST_FAULTS') != '1' or body.test_mode not in ('success','decline','unknown_charged','unknown_not_charged','allocation_failure')):
+            raise HTTPException(400,'INVALID_TEST_MODE')
+        fingerprint = hashlib.sha256(('checkout:'+str(rid)+(':'+body.test_mode if body.test_mode != 'random' else '')).encode()).hexdigest()
         with pool.connection() as c:
             c.execute('INSERT INTO idempotency(key,fingerprint) VALUES (%s,%s) ON CONFLICT DO NOTHING',(key,fingerprint))
             old,status,response = c.execute('SELECT fingerprint,status,response FROM idempotency WHERE key=%s FOR UPDATE',(key,)).fetchone()
@@ -37,7 +41,7 @@ def install(app, pool):
             else:
                 oid = uuid.uuid4()
                 c.execute("UPDATE reservations SET status='CHECKOUT' WHERE id=%s",(rid,))
-                c.execute("INSERT INTO orders(id,reservation_id,state) VALUES (%s,%s,'PENDING')",(oid,rid))
+                c.execute("INSERT INTO orders(id,reservation_id,state,test_mode) VALUES (%s,%s,'PENDING',%s)",(oid,rid,body.test_mode))
                 status,response = 202,{'order_id':str(oid),'status':'ACCEPTED'}
             c.execute('UPDATE idempotency SET status=%s,response=%s WHERE key=%s',(status,Jsonb(response),key))
             return JSONResponse(response,status_code=status)
@@ -56,19 +60,26 @@ def migrate(pool):
 
 def advance(pool):
     with pool.connection() as c:
-        row=c.execute("SELECT id,reservation_id,state FROM orders WHERE state IN ('PENDING','PAYMENT_UNKNOWN','PAID') ORDER BY updated_at,id LIMIT 1 FOR UPDATE SKIP LOCKED").fetchone()
+        row=c.execute("SELECT id,reservation_id,state,test_mode FROM orders WHERE state IN ('PENDING','PAYMENT_UNKNOWN','PAID','REFUND_PENDING') ORDER BY updated_at,id LIMIT 1 FOR UPDATE SKIP LOCKED").fetchone()
         if not row: return
-        oid,rid,state=row
+        oid,rid,state,mode=row
         def update(state):
             c.execute('UPDATE orders SET state=%s,updated_at=now() WHERE id=%s',(state,oid))
-        if state != 'PAID':
+        if state == 'REFUND_PENDING':
+            try:
+                r=httpx.post(f'{URL}/refund/{oid}',timeout=2)
+                r.raise_for_status()
+                if r.json()['outcome'] != 'REFUNDED': return
+            except (httpx.HTTPError, ValueError, KeyError):
+                update('REFUND_PENDING'); return
+        elif state != 'PAID':
             try:
                 with httpx.Client(timeout=2) as client:
                     r=client.get(f'{URL}/charge/{oid}')
                     r.raise_for_status()
                     outcome=r.json()['outcome']
                     if outcome=='MISSING':
-                        r=client.post(f'{URL}/charge/{oid}')
+                        r=client.post(f'{URL}/charge/{oid}',params={'mode':'success' if mode=='allocation_failure' else mode})
                         r.raise_for_status()
                         outcome=r.json()['outcome']
             except (httpx.HTTPError, ValueError, KeyError):
@@ -86,14 +97,18 @@ def advance(pool):
             for n,s,q in holds:
                 c.execute('UPDATE inventory SET available=available+%s,reserved=reserved-%s WHERE node=%s AND sku=%s',(q,q,n,s))
             c.execute("UPDATE reservations SET status='RELEASED' WHERE id=%s",(rid,))
-            update('PAYMENT_DECLINED'); return
+            update('REFUNDED' if state=='REFUND_PENDING' else 'PAYMENT_DECLINED'); return
         capacities={}; distances={}
         for s in sorted(demand):
             for n,free in c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s ORDER BY node FOR UPDATE',(s,)).fetchall():
                 capacities.setdefault(n,{})[s]=free+own.get((n,s),0)
                 distances[n]={'W1':10,'S7':5,'W2':40}.get(n,50)
+        if mode=='allocation_failure':
+            update('REFUND_PENDING'); return
         result=allocate(demand,capacities,distances)
-        if result['status']=='INFEASIBLE': raise RuntimeError('Own holds must remain feasible')
+        if result['status']=='INFEASIBLE':
+            logging.error('Own holds unexpectedly infeasible for %s',oid)
+            update('REFUND_PENDING'); return
         for n,s,q in holds:
             c.execute('UPDATE inventory SET available=available+%s,reserved=reserved-%s WHERE node=%s AND sku=%s',(q,q,n,s))
         c.execute('DELETE FROM holds WHERE reservation_id=%s',(rid,))

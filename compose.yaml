@@ -15,6 +15,8 @@ services:
       retries: 30
   payment:
     build: .
+    environment:
+      ENABLE_TEST_FAULTS: "${ENABLE_TEST_FAULTS:-0}"
     command: [uvicorn, app.payment:app, --host, 0.0.0.0, --port, "8000"]
     volumes:
       - payment_data:/payments
@@ -22,6 +24,7 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql://stockflow:localdev@db/stockflow
+      ENABLE_TEST_FAULTS: "${ENABLE_TEST_FAULTS:-0}"
       PAYMENT_URL: http://payment:8000
       TEST_URL: http://api1:8000
       TEST_URL_2: http://api2:8000
