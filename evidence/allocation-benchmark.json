@@ -1,0 +1,101 @@
+{
+  "seed": 42,
+  "cases": 1000,
+  "random_cases": 900,
+  "challenge_cases": 100,
+  "optimal_results": 1000,
+  "seconds": 0.3711,
+  "results": {
+    "overall": {
+      "nearest_greedy": {
+        "orders": 1000,
+        "splits": 939,
+        "shipments": 2813,
+        "distance": 75923,
+        "split_rate_pct": 93.9,
+        "average_shipments": 2.813,
+        "average_distance": 75.923
+      },
+      "coverage_greedy": {
+        "orders": 1000,
+        "splits": 714,
+        "shipments": 1838,
+        "distance": 75362,
+        "split_rate_pct": 71.4,
+        "average_shipments": 1.838,
+        "average_distance": 75.362
+      },
+      "stockflow": {
+        "orders": 1000,
+        "splits": 714,
+        "shipments": 1821,
+        "distance": 69354,
+        "split_rate_pct": 71.4,
+        "average_shipments": 1.821,
+        "average_distance": 69.354
+      }
+    },
+    "random": {
+      "nearest_greedy": {
+        "orders": 900,
+        "splits": 839,
+        "shipments": 2613,
+        "distance": 74560,
+        "split_rate_pct": 93.22,
+        "average_shipments": 2.9033,
+        "average_distance": 82.8444
+      },
+      "coverage_greedy": {
+        "orders": 900,
+        "splits": 714,
+        "shipments": 1738,
+        "distance": 68596,
+        "split_rate_pct": 79.33,
+        "average_shipments": 1.9311,
+        "average_distance": 76.2178
+      },
+      "stockflow": {
+        "orders": 900,
+        "splits": 714,
+        "shipments": 1721,
+        "distance": 62588,
+        "split_rate_pct": 79.33,
+        "average_shipments": 1.9122,
+        "average_distance": 69.5422
+      }
+    },
+    "challenge": {
+      "nearest_greedy": {
+        "orders": 100,
+        "splits": 100,
+        "shipments": 200,
+        "distance": 1363,
+        "split_rate_pct": 100.0,
+        "average_shipments": 2.0,
+        "average_distance": 13.63
+      },
+      "coverage_greedy": {
+        "orders": 100,
+        "splits": 0,
+        "shipments": 100,
+        "distance": 6766,
+        "split_rate_pct": 0.0,
+        "average_shipments": 1.0,
+        "average_distance": 67.66
+      },
+      "stockflow": {
+        "orders": 100,
+        "splits": 0,
+        "shipments": 100,
+        "distance": 6766,
+        "split_rate_pct": 0.0,
+        "average_shipments": 1.0,
+        "average_distance": 67.66
+      }
+    }
+  },
+  "strictly_better_than_nearest": true,
+  "strictly_better_than_coverage": false,
+  "errors": [],
+  "passed": true
+}
