@@ -1,0 +1,22 @@
+{
+  "run": "b2bd25e88361",
+  "attempts": 5000,
+  "checkout_responses": 5000,
+  "accepted": 1290,
+  "unique_order_ids": 1290,
+  "replays": 500,
+  "seconds": 67.657242072999,
+  "replay_seconds": 5.286883280999973,
+  "recovery_wait_seconds": 0.02468731699991622,
+  "attempts_per_second": 73.90191865351582,
+  "latency_ms": {
+    "0.5": 1043.25,
+    "0.95": 3360.39,
+    "0.99": 4798.84
+  },
+  "failover_requests": 0,
+  "unavailable_replicas": [],
+  "reserved_remaining": 0,
+  "errors": [],
+  "passed": true
+}
