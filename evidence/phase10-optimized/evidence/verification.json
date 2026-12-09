@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-08T18:06:08.247609+00:00",
+  "seed": 42,
+  "inventory_rows": 14,
+  "orders": 11,
+  "audit_errors": [],
+  "allocation_cases": 500,
+  "allocation_errors": [],
+  "passed": true
+}

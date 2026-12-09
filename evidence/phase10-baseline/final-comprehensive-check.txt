@@ -1,0 +1,49 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261209025049
+Username: DESKTOP-VTLAEFO\ADMIN
+RunAs User: DESKTOP-VTLAEFO\ADMIN
+Configuration Name: 
+Machine: DESKTOP-VTLAEFO (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\ADMIN\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 29708
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is .\evidence\final-comprehensive-check.txt
+
+===== 1. REBUILD ALL SERVICES =====
+
+
+COMPLETED: 1. REBUILD ALL SERVICES
+
+===== 2. ALL 15 AUTOMATED TESTS =====
+
+COMPLETED: 2. ALL 15 AUTOMATED TESTS
+
+===== 3. ALLOCATION BENCHMARK =====
+
+COMPLETED: 3. ALLOCATION BENCHMARK
+
+===== 4. HOT-SKU BASELINE =====
+
+
+FAILED: 4. HOT-SKU BASELINE
+
+===== 5. HOT-SKU OPTIMIZED MODE =====
+
+
+
+FAILED: 5. HOT-SKU OPTIMIZED MODE
+
+===== 6. RESTORE STANDARD MODE =====
+
+COMPLETED: 6. RESTORE STANDARD MODE
+
+===== 7. 5000 SYNCHRONIZED CHECKOUTS =====

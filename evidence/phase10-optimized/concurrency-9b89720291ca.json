@@ -1,0 +1,26 @@
+{
+  "run": "9b89720291ca",
+  "attempts": 5000,
+  "checkout_responses": 5000,
+  "accepted": 1085,
+  "replays": 500,
+  "seconds": 72.88427344699994,
+  "attempts_per_second": 68.60190495876871,
+  "latency_ms": {
+    "0.5": 55703.67,
+    "0.95": 71513.31,
+    "0.99": 72607.29
+  },
+  "reserved_remaining": 0,
+  "errors": [],
+  "passed": true,
+  "configured_concurrency": 5000,
+  "preparation_seconds": 39.2833867520003,
+  "prepared_attempts": 5000,
+  "valid_reservations": 1085,
+  "dispatch_mode": "synchronized_checkout_tasks",
+  "peak_active_client_flows": 5000,
+  "peak_in_flight_http_calls": 5000,
+  "unique_order_ids": 1085,
+  "replay_scope": "accepted checkout requests"
+}

@@ -1,0 +1,5 @@
+﻿NAME                  IMAGE               COMMAND                  SERVICE   CREATED         STATUS                       PORTS
+stockflow-api1-1      stockflow-api1      "uvicorn app.main:apΓÇª"   api1      5 minutes ago   Up 5 minutes                 0.0.0.0:8081->8000/tcp, [::]:8081->8000/tcp
+stockflow-api2-1      stockflow-api2      "uvicorn app.main:apΓÇª"   api2      5 minutes ago   Exited (137) 2 minutes ago   
+stockflow-db-1        postgres:16         "docker-entrypoint.sΓÇª"   db        2 hours ago     Up 2 hours (healthy)         5432/tcp
+stockflow-payment-1   stockflow-payment   "uvicorn app.paymentΓÇª"   payment   5 minutes ago   Up 5 minutes                 

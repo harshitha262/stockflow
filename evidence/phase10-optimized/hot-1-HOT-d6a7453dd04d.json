@@ -1,0 +1,12 @@
+{
+  "mode": "1",
+  "sku": "HOT-d6a7453dd04d",
+  "attempts": 1000,
+  "accepted": 1000,
+  "seconds": 10.904473234000761,
+  "throughput": 91.70548439533454,
+  "p95_ms": 3475.3617149999627,
+  "invariants": true,
+  "errors": [],
+  "passed": true
+}

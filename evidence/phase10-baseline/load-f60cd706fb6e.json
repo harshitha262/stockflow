@@ -1,0 +1,24 @@
+{
+  "run": "f60cd706fb6e",
+  "attempts": 5000,
+  "checkout_responses": 5000,
+  "accepted": 1325,
+  "unique_order_ids": 1325,
+  "replays": 500,
+  "seconds": 98.90200495400131,
+  "replay_seconds": 5.022871307000969,
+  "recovery_wait_seconds": 0.020052529998793034,
+  "attempts_per_second": 50.55509241016365,
+  "latency_ms": {
+    "0.5": 1601.13,
+    "0.95": 4944.32,
+    "0.99": 6811.14
+  },
+  "failover_requests": 4587,
+  "unavailable_replicas": [
+    "http://api2:8000"
+  ],
+  "reserved_remaining": 0,
+  "errors": [],
+  "passed": true
+}

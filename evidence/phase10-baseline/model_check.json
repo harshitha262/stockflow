@@ -1,0 +1,9 @@
+{
+  "customers": 2,
+  "sellable_units": 1,
+  "states": 95,
+  "transitions": 120,
+  "errors": [],
+  "passed": true,
+  "scope": "abstract state model, not production implementation"
+}

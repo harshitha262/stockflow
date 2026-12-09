@@ -72,17 +72,56 @@ def reserve(cart: Cart, key: str=Header(alias='Idempotency-Key',min_length=1,max
             raise HTTPException(409,'IDEMPOTENCY_KEY_REUSED')
         if status is not None:
             return JSONResponse(body,status_code=status)
+        # Atomic single-partition reservation fast path.
+        if len(demand) == 1 and os.getenv('HOT_SKU_FAST', '0') == '1':
+            sku, qty = next(iter(demand.items()))
+            rid = uuid.uuid4()
+            row = c.execute(
+                '''
+                WITH candidate AS (
+                    SELECT node FROM inventory
+                    WHERE sku=%s AND available-safety >= %s
+                    ORDER BY node
+                    LIMIT 1 FOR UPDATE SKIP LOCKED
+                ), moved AS (
+                    UPDATE inventory i
+                    SET available=i.available-%s,
+                        reserved=i.reserved+%s
+                    FROM candidate n
+                    WHERE i.node=n.node AND i.sku=%s
+                    RETURNING i.node,i.sku
+                ), reservation AS (
+                    INSERT INTO reservations(id,status,expires_at)
+                    SELECT %s,'RESERVED',now()+interval '5 minutes'
+                    FROM moved
+                    RETURNING id,expires_at
+                ), hold AS (
+                    INSERT INTO holds(reservation_id,node,sku,qty)
+                    SELECT r.id,m.node,m.sku,%s
+                    FROM reservation r CROSS JOIN moved m
+                    RETURNING reservation_id
+                )
+                SELECT r.expires_at
+                FROM reservation r JOIN hold h
+                ON h.reservation_id=r.id
+                ''',
+                (sku,qty,qty,qty,sku,rid,qty)
+            ).fetchone()
+            if row:
+                body = {
+                    'reservation_id': str(rid),
+                    'status': 'RESERVED',
+                    'expires_at': row[0].isoformat()
+                }
+                c.execute(
+                    'UPDATE idempotency SET status=201,response=%s WHERE key=%s',
+                    (Jsonb(body),key)
+                )
+                return JSONResponse(body,status_code=201)
+
         plan=[]
         for sku,qty in sorted(demand.items()):
-            # Existing node rows act as independent stock partitions.
-            # Only use the fast path for a single SKU, so lock order stays safe.
-            rows = []
-            if len(demand) == 1 and os.getenv('HOT_SKU_FAST', '1') == '1':
-                rows = c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s AND available-safety >= %s ORDER BY md5(node || %s), node LIMIT 1 FOR UPDATE SKIP LOCKED', (sku,qty,key)).fetchall()
-            # A skipped lock is not evidence of stock exhaustion. Fall back
-            # to the original blocking scan when no single partition suffices.
-            if not rows:
-                rows=c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s ORDER BY node FOR UPDATE',(sku,)).fetchall()
+            rows=c.execute('SELECT node,available-safety FROM inventory WHERE sku=%s ORDER BY node FOR UPDATE',(sku,)).fetchall()
             for node,free in rows:
                 take=min(qty,free)
                 if take:
