@@ -330,3 +330,26 @@ docker compose down
 
 Persistent volumes are retained. Do not use the -v option unless
 you intentionally want to delete the stored database and payment data.
+
+## Final verified results - December 9, 2026
+
+- Automated regression tests: 15/15 passed.
+- Synchronized checkout workload: 5000/5000 responses.
+- Independent idempotency replay: 500/500 identical.
+- Duplicate orders during replay: zero.
+- Allocation benchmark: 1000/1000 optimal results.
+- Split rate: 71.4% versus nearest greedy 93.9%.
+- Coverage greedy split rate: 71.4%.
+- Replica crash workload: 5000/5000 responses.
+- Accepted unique orders during chaos: 1351.
+- Global reserved inventory reached zero in 54.5 seconds.
+- Chaos workload completed with zero reserved stock in 91.5 seconds after termination.
+- Post-crash audit: 2300 inventory rows, 2442 orders, zero errors.
+- Latest evidence: evidence/final/.
+
+These results supersede earlier experimental results.
+
+Known limits: asynchronous HTTP 202 checkout, no demonstrated
+hot-SKU throughput gain, client-side concurrency measurement,
+and no execution of the external Aptos evaluation harness.
+

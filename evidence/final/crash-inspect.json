@@ -1,0 +1,250 @@
+[
+    {
+        "Id": "d9055f980bbe8a87d51f8569fdfcddd38c64c3141434658868b78bb202237575",
+        "Created": "2026-12-09T06:11:03.924991411Z",
+        "Path": "uvicorn",
+        "Args": [
+            "app.main:app",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000",
+            "--backlog",
+            "4096",
+            "--timeout-keep-alive",
+            "30",
+            "--no-access-log"
+        ],
+        "State": {
+            "Status": "exited",
+            "Running": false,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 0,
+            "ExitCode": 137,
+            "Error": "",
+            "StartedAt": "2026-12-09T06:11:06.136032627Z",
+            "FinishedAt": "2026-12-09T06:20:11.329620576Z"
+        },
+        "Image": "sha256:19e0973d34a53f895b4e66a58587ae7b1a792ea5cd69c0c4434081d0bb469ef7",
+        "ResolvConfPath": "/var/lib/docker/containers/d9055f980bbe8a87d51f8569fdfcddd38c64c3141434658868b78bb202237575/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/d9055f980bbe8a87d51f8569fdfcddd38c64c3141434658868b78bb202237575/hostname",
+        "HostsPath": "/var/lib/docker/containers/d9055f980bbe8a87d51f8569fdfcddd38c64c3141434658868b78bb202237575/hosts",
+        "LogPath": "",
+        "Name": "/stockflow-final-114044-api2-1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "local",
+                "Config": {}
+            },
+            "NetworkMode": "stockflow-final-114044_default",
+            "PortBindings": {
+                "8000/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8082"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "no",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "d9055f980bbe",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8000/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "DATABASE_URL=postgresql://stockflow:localdev@db/stockflow",
+                "ENABLE_TEST_FAULTS=1",
+                "HOT_SKU_FAST=0",
+                "PAYMENT_URL=http://payment:8000",
+                "TEST_URL=http://api1:8000",
+                "TEST_URL_2=http://api2:8000",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "uvicorn",
+                "app.main:app",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "8000",
+                "--backlog",
+                "4096",
+                "--timeout-keep-alive",
+                "30",
+                "--no-access-log"
+            ],
+            "Image": "stockflow-final-114044-api2",
+            "Volumes": null,
+            "WorkingDir": "/code",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "7e289f5d9ee2ba0f260238ea94b30e6c37a9cb9cceab5eec7ca1f5870574c565",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "db:service_healthy:false",
+                "com.docker.compose.image": "sha256:7d314c72aaa01994171ab6e1be179bc6c07b02e73dfe43aa14507d2f76f94370",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "stockflow-final-114044",
+                "com.docker.compose.project.config_files": "C:\\Users\\ADMIN\\OneDrive\\APTOS\\StockFlow-Final-114039\\compose.yaml",
+                "com.docker.compose.project.working_dir": "C:\\Users\\ADMIN\\OneDrive\\APTOS\\StockFlow-Final-114039",
+                "com.docker.compose.replace": "api2-1",
+                "com.docker.compose.service": "api2",
+                "com.docker.compose.version": "5.8.1"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "",
+            "SandboxKey": "",
+            "Ports": {},
+            "Networks": {
+                "stockflow-final-114044_default": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "stockflow-final-114044-api2-1",
+                        "api2"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "3136c8a7b9abce7740c1e063c51216f083eed1215b8df7e2a0935f9c842b889b",
+                    "EndpointID": "",
+                    "Gateway": "",
+                    "IPAddress": "",
+                    "MacAddress": "",
+                    "IPPrefixLen": 0,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "stockflow-final-114044-api2-1",
+                        "api2",
+                        "d9055f980bbe"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:7d314c72aaa01994171ab6e1be179bc6c07b02e73dfe43aa14507d2f76f94370",
+            "size": 1813,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

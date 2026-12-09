@@ -17,20 +17,40 @@ class Cart(BaseModel):
 
 def expire():
     with pool.connection() as c:
-        rows = c.execute("SELECT id FROM reservations WHERE status='RESERVED' AND expires_at<=now() ORDER BY expires_at LIMIT 1 FOR UPDATE SKIP LOCKED").fetchall()
-        for (rid,) in rows:
-            for node,sku,qty in c.execute('SELECT node,sku,qty FROM holds WHERE reservation_id=%s ORDER BY sku,node',(rid,)).fetchall():
-                c.execute('UPDATE inventory SET available=available+%s,reserved=reserved-%s WHERE node=%s AND sku=%s',(qty,qty,node,sku))
-            c.execute("UPDATE reservations SET status='EXPIRED' WHERE id=%s",(rid,))
+        row = c.execute(
+            "SELECT id FROM reservations WHERE status='RESERVED' "
+            "AND expires_at<=now() ORDER BY expires_at LIMIT 1 "
+            "FOR UPDATE SKIP LOCKED"
+        ).fetchone()
+        if row is None:
+            return False
+        rid = row[0]
+        holds = c.execute(
+            "SELECT node,sku,qty FROM holds "
+            "WHERE reservation_id=%s ORDER BY sku,node",
+            (rid,)
+        ).fetchall()
+        for node, sku, qty in holds:
+            c.execute(
+                "UPDATE inventory SET available=available+%s,"
+                "reserved=reserved-%s WHERE node=%s AND sku=%s",
+                (qty, qty, node, sku)
+            )
+        c.execute(
+            "UPDATE reservations SET status='EXPIRED' WHERE id=%s",
+            (rid,)
+        )
+        return True
 
 async def expiry_loop():
     while True:
         try:
-            await asyncio.to_thread(expire)
+            processed = await asyncio.to_thread(expire)
+            await asyncio.sleep(0.01 if processed else 0.25)
         except Exception:
             import logging
-            logging.exception('Expiry worker failed; will retry')
-        await asyncio.sleep(.25)
+            logging.exception("Expiry worker failed; will retry")
+            await asyncio.sleep(0.25)
 
 @asynccontextmanager
 async def lifespan(app):
