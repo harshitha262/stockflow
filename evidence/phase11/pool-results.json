@@ -1,0 +1,82 @@
+﻿[
+    {
+        "PoolSize":  12,
+        "Mode":  0,
+        "Throughput":  128.66227420576041,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  12,
+        "Mode":  1,
+        "Throughput":  92.7757158002294,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  8,
+        "Mode":  0,
+        "Throughput":  123.26178178244255,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  8,
+        "Mode":  1,
+        "Throughput":  93.476283439142264,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  6,
+        "Mode":  0,
+        "Throughput":  126.11887098922956,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  6,
+        "Mode":  1,
+        "Throughput":  91.325126416251464,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  4,
+        "Mode":  0,
+        "Throughput":  127.3751914826309,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  4,
+        "Mode":  1,
+        "Throughput":  90.107778320034754,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  2,
+        "Mode":  0,
+        "Throughput":  136.01471041420956,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    },
+    {
+        "PoolSize":  2,
+        "Mode":  1,
+        "Throughput":  85.239203990410019,
+        "Accepted":  1000,
+        "Passed":  true,
+        "Invariants":  true
+    }
+]

@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 from psycopg_pool import ConnectionPool
 from psycopg.types.json import Jsonb
 
-pool = ConnectionPool(os.environ['DATABASE_URL'], min_size=1, max_size=12, open=False)
+pool = ConnectionPool(os.environ['DATABASE_URL'], min_size=1, max_size=int(os.getenv('DB_POOL_SIZE', '12')), open=False)
 
 class Line(BaseModel):
     sku: str = Field(min_length=1,max_length=100)
